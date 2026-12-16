@@ -2,13 +2,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.auth import router as auth_router
+
 app = FastAPI(
     title="EQUITRA X API",
     description="AI-powered Equity and Investment Intelligence Platform",
     version="1.0.0"
 )
 
-# Allow frontend to communicate with backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -19,6 +20,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Authentication API
+app.include_router(auth_router)
 
 
 @app.get("/")
@@ -45,10 +49,12 @@ def system_status():
         "platform": "EQUITRA X",
         "api_status": "operational",
         "modules": {
+            "authentication": "configured",
             "market_intelligence": "under_development",
             "financial_analysis": "under_development",
             "portfolio_management": "under_development",
             "ai_analyst": "under_development",
-            "supabase": "connection_pending"
+            "supabase": "credentials_pending"
         }
     }
+
