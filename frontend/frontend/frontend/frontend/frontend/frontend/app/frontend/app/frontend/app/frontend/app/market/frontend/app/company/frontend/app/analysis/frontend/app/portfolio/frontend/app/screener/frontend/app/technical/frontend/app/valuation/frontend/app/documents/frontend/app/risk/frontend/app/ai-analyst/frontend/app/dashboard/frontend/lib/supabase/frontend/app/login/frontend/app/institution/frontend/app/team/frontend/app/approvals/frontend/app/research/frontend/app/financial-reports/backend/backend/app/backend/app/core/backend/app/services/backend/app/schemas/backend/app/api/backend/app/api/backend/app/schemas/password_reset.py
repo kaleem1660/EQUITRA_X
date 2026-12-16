@@ -1,5 +1,6 @@
 
-from pydantic import BaseModel, EmailStr
+
+from pydantic import BaseModel, EmailStr, Field
 
 
 class PasswordResetRequest(BaseModel):
@@ -7,8 +8,8 @@ class PasswordResetRequest(BaseModel):
 
 
 class PasswordUpdateRequest(BaseModel):
-    new_password: str
-
-    model_config = {
-        "str_min_length": 8
-    }
+    new_password: str = Field(
+        min_length=8,
+        max_length=128,
+        description="New password must contain at least 8 characters"
+    )
